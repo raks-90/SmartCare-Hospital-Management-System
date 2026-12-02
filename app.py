@@ -1,17 +1,4 @@
 
-# from dotenv import load_dotenv
-# load_dotenv()
-# import os
-# from werkzeug.utils import secure_filename
-# from flask import send_from_directory, abort
-# from flask import Flask, render_template, request, redirect, url_for, session,jsonify,flash
-# import mysql.connector
-# # from werkzeug.security import generate_password_hash
-# from werkzeug.security import generate_password_hash, check_password_hash
-
-# app = Flask(__name__)
-
-# app.secret_key = os.getenv("FLASK_SECRET_KEY")
 import os
 from dotenv import load_dotenv
 
