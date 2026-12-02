@@ -44,9 +44,7 @@ professional medical care.
 - AI response generation: Google Gemini API
 - Medical information retrieval: Tavily Search API
 - Other Python libraries: See requirements.txt
-
-![Uploading image.png…]()
-
+```text
 AI_Hospital_Management_System/
 │
 ├── app.py
@@ -145,9 +143,8 @@ patient, doctor, and front-desk workflows. - A documented SQL schema and
 sample database setup. - More detailed role and permission management. -
 Improved validation, error handling, and audit logging. - Deployment
 configuration and production security hardening.
-
-
 Rakshita P Naik
 
 GitHub: [raks-90](https://github.com/raks-90)
-
+If you find an issue or have a suggestion, you can open an issue in this
+repository.
