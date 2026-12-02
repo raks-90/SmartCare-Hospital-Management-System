@@ -1,4 +1,4 @@
-SmartCare is a web-based hospital management System
+
 
 
 ![SmartCare Login Page](screenshots/index.png)
