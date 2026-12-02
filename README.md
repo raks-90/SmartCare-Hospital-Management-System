@@ -150,4 +150,8 @@ Rakshita P Naik
 
 GitHub: [raks-90](https://github.com/raks-90)
 If you find an issue or have a suggestion, you can open an issue in this
+<<<<<<< HEAD
 repository.
+=======
+repository.
+>>>>>>> 6d59de6 (Add README and application screenshots)
