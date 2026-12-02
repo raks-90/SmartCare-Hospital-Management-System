@@ -1,6 +1,4 @@
-## Application Screenshots
 
-### Login Page
 
 ![SmartCare Login Page](screenshots/index.png)
 SmartCare is a web-based hospital management system developed using
