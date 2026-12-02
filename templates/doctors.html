@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Doctors | SmartCare Hospital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="doctor-page">
+
+    <!-- Navigation Bar -->
+    <nav class="doctor-nav">
+
+        <h2>SmartCare <span>Hospital</span></h2>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('appointment') }}">Appointments</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Page Banner -->
+    <section class="doctor-banner">
+
+        <h1>Our Medical Specialists</h1>
+
+        <p>
+            Meet our experienced doctors dedicated to your
+            health and well-being.
+        </p>
+
+    </section>
+
+
+    <!-- Main Doctors Section -->
+    <section class="doctor-list-section">
+
+
+        <!-- Hospital Timings -->
+        <div class="clinic-timings">
+
+            <div class="timing-card">
+
+                <span>🕘</span>
+
+                <h3>Morning OPD</h3>
+
+                <p>Monday - Saturday</p>
+
+                <strong>9:00 AM - 1:00 PM</strong>
+
+            </div>
+
+
+            <div class="timing-card">
+
+                <span>🌇</span>
+
+                <h3>Evening OPD</h3>
+
+                <p>Monday - Saturday</p>
+
+                <strong>4:00 PM - 8:00 PM</strong>
+
+            </div>
+
+
+            <div class="timing-card">
+
+                <span>📅</span>
+
+                <h3>Sunday OPD</h3>
+
+                <p>Limited consultations</p>
+
+                <strong>10:00 AM - 1:00 PM</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Doctors Heading -->
+        <div class="doctor-page-heading">
+
+            <h2>Find the Right Doctor for You</h2>
+
+            <p>
+                Explore our team of experienced healthcare professionals
+                and choose the right specialist for your needs.
+            </p>
+
+        </div>
+
+
+        <!-- Doctors Grid -->
+        <div class="doctor-list-grid">
+
+            {% for doctor in doctors %}
+
+            <div class="professional-doctor-card">
+
+
+                <!-- Doctor Icon -->
+                <div class="doctor-icon">
+                    👨‍⚕️
+                </div>
+
+
+                <!-- Doctor Name -->
+                <h3>{{ doctor.doctor_name }}</h3>
+
+
+                <!-- Specialization -->
+                <span class="doctor-specialization">
+                    {{ doctor.specialization }}
+                </span>
+
+
+                <!-- Availability -->
+                <div class="doctor-availability">
+                    <span>●</span>
+                    Available for Consultation
+                </div>
+
+
+                <!-- Consultation Timings -->
+                <div class="doctor-time">
+
+                    🕒 Morning: 9 AM - 1 PM
+
+                    <br>
+
+                    🕒 Evening: 4 PM - 8 PM
+
+                </div>
+
+
+                <!-- Doctor Details -->
+                <div class="doctor-details">
+
+                    <p>
+                        <strong>Qualification:</strong>
+                        {{ doctor.qualification }}
+                    </p>
+
+                    <p>
+                        <strong>Experience:</strong>
+                        {{ doctor.experience }} years
+                    </p>
+
+                    <p>
+                        <strong>Consultation Fee:</strong>
+                        ₹{{ doctor.consultation_fee }}
+                    </p>
+
+                </div>
+
+
+                <!-- Appointment Button -->
+                <a href="{{ url_for('appointment') }}"
+                   class="doctor-book-btn">
+
+                    Book Appointment
+
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p class="no-doctors">
+                No doctors are available currently.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="doctor-footer">
+
+        <p>
+            © 2026 SmartCare Hospital.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>

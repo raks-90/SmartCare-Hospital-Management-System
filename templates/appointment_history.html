@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointment History | SmartCare Hospital</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fa;
+            color: #263746;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            background: white;
+            min-height: 85px;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: #176b60;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            color: #123b50;
+            font-size: 22px;
+        }
+
+        .brand small {
+            color: #78909c;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: #176b60;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            color: #104c44;
+        }
+
+        /* MAIN CONTAINER */
+
+        .history-container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading span {
+            color: #176b60;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .page-heading h1 {
+            color: #183b50;
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .page-heading p {
+            color: #788b98;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* HISTORY CARD */
+
+        .history-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e8eef1;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+        }
+
+        .history-card-header {
+            padding: 25px 30px;
+            background: #eaf5f3;
+            border-bottom: 1px solid #e1eeee;
+        }
+
+        .history-card-header h2 {
+            color: #183b50;
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .history-card-header p {
+            color: #71818d;
+            font-size: 13px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 20px 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        thead {
+            background: #f4f8fa;
+        }
+
+        th {
+            color: #456071;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: left;
+            padding: 16px 13px;
+            border-bottom: 1px solid #e6edf0;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 18px 13px;
+            font-size: 13px;
+            color: #536875;
+            border-bottom: 1px solid #edf1f3;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: #f8fbfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* APPOINTMENT ID */
+
+        .appointment-id {
+            color: #176b60;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* STATUS */
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* PAYMENT */
+
+        .payment-paid {
+            color: #16845c;
+            font-weight: bold;
+        }
+
+        .payment-unpaid {
+            color: #b7791f;
+            font-weight: bold;
+        }
+
+        /* ACTION BUTTON */
+
+        .cancel-btn {
+            background: #fff0f0;
+            color: #c0392b;
+            border: 1px solid #f2caca;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .cancelled-text {
+            color: #b02a37;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* CANCELLATION REASON */
+
+        .reason-box {
+            background: #fff5f5;
+            border-left: 3px solid #dc3545;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+            min-width: 150px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .reason-box strong {
+            color: #b02a37;
+            font-size: 11px;
+        }
+
+        .reason-box p {
+            color: #665050;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #788b98;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-message h3 {
+            color: #183b50;
+            margin-bottom: 10px;
+        }
+
+        .empty-message p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            color: #87949d;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .page-header {
+                padding: 15px 20px;
+            }
+
+            .back-button {
+                font-size: 12px;
+            }
+
+            .history-container {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .history-card-header {
+                padding: 22px 20px;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="brand">
+
+            <span class="brand-icon">✚</span>
+
+            <div>
+                <h2>SmartCare</h2>
+                <small>HOSPITAL</small>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="history-container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <span>PATIENT PORTAL</span>
+
+            <h1>My Appointment History</h1>
+
+            <p>
+                View your appointment details, payment information
+                and manage appointment cancellations.
+            </p>
+
+        </div>
+
+
+        <!-- APPOINTMENT HISTORY -->
+
+        <section class="history-card">
+
+            <div class="history-card-header">
+
+                <h2>Appointment Records</h2>
+
+                <p>
+                    Your appointment details and current status.
+                </p>
+
+            </div>
+
+
+            {% if appointments %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for appointment in appointments %}
+
+                        <tr>
+
+                            <td>
+                                <span class="appointment-id">
+                                    #{{ appointment.appointment_id }}
+                                </span>
+                            </td>
+
+
+                            <td>
+                                <strong>
+                                    {{ appointment.doctor_name }}
+                                </strong>
+                            </td>
+
+
+                            <td>
+                                {{ appointment.appointment_date }}
+                            </td>
+
+
+                            <td>
+                                {{ appointment.appointment_time }}
+                            </td>
+
+
+                            <td>
+                                {{ appointment.reason or 'Not specified' }}
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if appointment.status == 'Pending' %}
+
+                                    <span class="status-badge status-pending">
+                                        Pending
+                                    </span>
+
+                                {% elif appointment.status == 'Confirmed' %}
+
+                                    <span class="status-badge status-confirmed">
+                                        Confirmed
+                                    </span>
+
+                                {% elif appointment.status == 'Completed' %}
+
+                                    <span class="status-badge status-completed">
+                                        Completed
+                                    </span>
+
+                                {% elif appointment.status == 'Cancelled' %}
+
+                                    <span class="status-badge status-cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-badge">
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- PAYMENT -->
+
+                            <td>
+
+                                {% if appointment.payment_status == 'Paid' %}
+
+                                    <span class="payment-paid">
+                                        Paid
+                                    </span>
+
+                                    <br>
+
+                                    <small>
+                                        {{ appointment.payment_method or '' }}
+                                    </small>
+
+                                {% else %}
+
+                                    <span class="payment-unpaid">
+                                        Unpaid
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                {% if appointment.status in ['Pending', 'Confirmed'] %}
+
+                                    <button
+                                        type="button"
+                                        class="cancel-btn"
+                                        onclick="openCancelForm('{{ appointment.appointment_id }}')">
+
+                                        Cancel Appointment
+
+                                    </button>
+
+                                {% elif appointment.status == 'Cancelled' %}
+
+                                    <span class="cancelled-text">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span>—</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- CANCELLATION REASON ROW -->
+
+                        {% if appointment.status == 'Cancelled' %}
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="reason-box">
+
+                                    <strong>
+                                        Cancellation Reason
+                                    </strong>
+
+                                    <p>
+                                        {{ appointment.cancellation_reason or 'No reason provided.' }}
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        <!-- CANCELLATION FORM ROW -->
+
+                        {% if appointment.status in ['Pending', 'Confirmed'] %}
+
+                        <tr id="cancel-form-{{ appointment.appointment_id }}"
+                            style="display:none;">
+
+                            <td colspan="8">
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('cancel_appointment', appointment_id=appointment.appointment_id) }}"
+                                    onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+                                    <label
+                                        for="reason-{{ appointment.appointment_id }}"
+                                        style="display:block; margin-bottom:10px; font-weight:bold; color:#183b50;">
+
+                                        Please provide your cancellation reason:
+
+                                    </label>
+
+                                    <textarea
+                                        id="reason-{{ appointment.appointment_id }}"
+                                        name="cancellation_reason"
+                                        placeholder="Enter your reason for cancelling..."
+                                        maxlength="1000"
+                                        required
+                                        style="width:100%; min-height:85px; padding:12px; border:1px solid #dce4eb; border-radius:7px; font-family:Arial; resize:vertical; margin-bottom:12px;"></textarea>
+
+                                    <button type="submit" class="cancel-btn">
+                                        Confirm Cancellation
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+            <div class="empty-message">
+
+                <div class="empty-icon">📅</div>
+
+                <h3>No Appointments Found</h3>
+
+                <p>
+                    You haven't booked any appointments yet.
+                    Your appointment records will appear here.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            © 2026 SmartCare Hospital. All Rights Reserved.
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openCancelForm(appointmentId) {
+
+            const form = document.getElementById(
+                "cancel-form-" + appointmentId
+            );
+
+            if (form.style.display === "none") {
+
+                form.style.display = "table-row";
+
+            } else {
+
+                form.style.display = "none";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
+```

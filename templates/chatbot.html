@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Hospital Chatbot</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="chatbot-page">
+
+    <div class="chatbot-wrapper">
+
+        <!-- Header -->
+        <div class="chatbot-topbar">
+            <a href="/dashboard" class="back-button">← Dashboard</a>
+            <span class="hospital-name">✚ Smart Hospital</span>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="chatbot-container">
+
+            <div class="chatbot-header">
+                <div class="bot-icon">✚</div>
+
+                <div>
+                    <h2>Hospital AI Assistant</h2>
+                    <p><span class="online-dot"></span> Online | Ready to help</p>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="message-row bot-row">
+                    <div class="message-avatar">✚</div>
+
+                    <div class="bot-message">
+                        Hello! 👋 Welcome to Smart Hospital.
+
+                        <br><br>
+
+                        I'm your virtual hospital assistant.
+                        How can I help you today?
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask me anything about hospital services..."
+                    onkeypress="if(event.key === 'Enter') sendChatMessage()"
+                >
+
+                <button onclick="sendChatMessage()">➤</button>
+
+            </div>
+
+            <p class="chat-footer">
+                AI Hospital Chatbot | Your healthcare assistance partner
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>

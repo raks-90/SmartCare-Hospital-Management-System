@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Reports | SmartCare Hospital</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #263746;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            background: white;
+            min-height: 85px;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #16a6a1;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            color: #123b50;
+            font-size: 22px;
+        }
+
+        .brand small {
+            color: #78909c;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: #159b99;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            color: #107b79;
+        }
+
+        /* MAIN CONTAINER */
+
+        .reports-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading span {
+            color: #159b99;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .page-heading h1 {
+            color: #183b50;
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .page-heading p {
+            color: #788b98;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* REPORT CARD */
+
+        .reports-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #edf1f3;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .reports-card-header {
+            padding: 25px 30px;
+            background: #eaf7f7;
+            border-bottom: 1px solid #e1eeee;
+        }
+
+        .reports-card-header h2 {
+            color: #183b50;
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .reports-card-header p {
+            color: #71818d;
+            font-size: 14px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 25px 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        thead {
+            background: #f4f8fb;
+        }
+
+        th {
+            color: #456071;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: left;
+            padding: 17px 15px;
+            border-bottom: 1px solid #e6edf0;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 19px 15px;
+            font-size: 14px;
+            color: #536875;
+            border-bottom: 1px solid #edf1f3;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f8fbfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .report-name {
+            color: #183b50;
+            font-weight: bold;
+        }
+
+        /* REPORT TYPE BADGE */
+
+        .report-type {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #e3f5f2;
+            color: #168b83;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* VIEW REPORT BUTTON */
+
+        .view-report-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #159b99;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .view-report-btn:hover {
+            background: #107b79;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(21,155,153,0.2);
+        }
+
+        .not-available {
+            display: inline-block;
+            background: #f1f3f5;
+            color: #89949c;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-message {
+            text-align: center;
+            padding: 55px 20px;
+            color: #788b98;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-message h3 {
+            color: #183b50;
+            margin-bottom: 10px;
+        }
+
+        .empty-message p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            color: #87949d;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .page-header {
+                padding: 15px 20px;
+            }
+
+            .back-button {
+                font-size: 12px;
+            }
+
+            .reports-container {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .reports-card-header {
+                padding: 22px 20px;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="brand">
+
+            <span class="brand-icon">✚</span>
+
+            <div>
+                <h2>SmartCare</h2>
+                <small>HOSPITAL</small>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="reports-container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <span>PATIENT PORTAL</span>
+
+            <h1>My Medical Reports</h1>
+
+            <p>
+                View and access your medical examination records.
+            </p>
+
+        </div>
+
+
+        <!-- REPORTS SECTION -->
+
+        <section class="reports-card">
+
+            <div class="reports-card-header">
+
+                <h2>Medical Records</h2>
+
+                <p>
+                    Your available medical reports and examination details.
+                </p>
+
+            </div>
+
+
+            {% if reports %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Report Name</th>
+                            <th>Report Type</th>
+                            <th>Report Date</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for report in reports %}
+
+                        <tr>
+
+                            <td class="report-name">
+                                {{ report.report_name }}
+                            </td>
+
+                            <td>
+
+                                <span class="report-type">
+                                    {{ report.report_type or 'General' }}
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ report.report_date }}
+                            </td>
+
+                            <td>
+                                {{ report.description or 'No description available' }}
+                            </td>
+
+                            <td>
+
+                                {% if report.file_path %}
+
+                                <a href="{{ url_for('view_medical_report', report_id=report.report_id) }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="view-report-btn">
+
+                                    📄 View Report ↗
+
+                                </a>
+
+                                {% else %}
+
+                                <span class="not-available">
+                                    Not Uploaded
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+
+                <div class="empty-icon">📋</div>
+
+                <h3>No Medical Reports Available</h3>
+
+                <p>
+                    Your medical reports will appear here
+                    when they are added to your account.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            © 2026 SmartCare Hospital. All Rights Reserved.
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

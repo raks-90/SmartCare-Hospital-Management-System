@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Records | SmartCare Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7f8;
+            color: #263b40;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #176b60;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        h1 {
+            color: #176b60;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #829095;
+            margin-bottom: 30px;
+        }
+
+        .search-card,
+        .patient-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #dce5e5;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #176b60;
+        }
+
+        button {
+            padding: 13px 22px;
+            background: #176b60;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #105449;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #c0392b;
+            padding: 13px;
+            border-radius: 7px;
+            margin-top: 18px;
+        }
+
+        .patient-card h2 {
+            color: #176b60;
+            margin-bottom: 22px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .detail {
+            padding: 15px;
+            background: #f6f9f9;
+            border-radius: 8px;
+        }
+
+        .detail p {
+            color: #829095;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail h3 {
+            font-size: 15px;
+            color: #344b50;
+            overflow-wrap: anywhere;
+        }
+
+        .registration {
+            display: inline-block;
+            background: #e7f4f1;
+            color: #176b60;
+            padding: 8px 13px;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('front_desk_dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Patient Records</h1>
+
+    <p class="subtitle">
+        Search and view registered patient information.
+    </p>
+
+    <div class="search-card">
+
+        <form method="POST">
+
+            <label>Patient Registration ID</label>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    name="patient_id"
+                    placeholder="Example: SC-00001"
+                    required
+                >
+
+                <button type="submit">Search Patient</button>
+
+            </div>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+    </div>
+
+
+    {% if patient %}
+
+    <div class="patient-card">
+
+        <h2>Patient Information</h2>
+
+        <div class="registration">
+            {{ patient.registration_id }}
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <p>Patient Name</p>
+                <h3>{{ patient.full_name }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Patient ID</p>
+                <h3>{{ patient.patient_id }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Email Address</p>
+                <h3>{{ patient.email }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Phone Number</p>
+                <h3>{{ patient.phone }}</h3>
+            </div>
+
+            <div class="detail">
+                <p>Registration Date</p>
+                <h3>{{ patient.created_at }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

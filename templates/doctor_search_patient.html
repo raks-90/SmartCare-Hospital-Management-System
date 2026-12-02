@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Patient | SmartCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f9;
+            color: #344054;
+        }
+
+        /* Header */
+
+        header {
+            background: #176b60;
+            color: white;
+            padding: 22px 40px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        header h2 {
+            color: white;
+            font-size: 23px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            float: right;
+            font-size: 14px;
+            background: #105248;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .back:hover {
+            background: #0b4038;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        /* General Cards */
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.045);
+            border: 1px solid #e8efed;
+            margin-bottom: 25px;
+        }
+
+        .card > h2 {
+            color: #176b60;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .card > p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        /* Form */
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce5e2;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            background: #fff;
+            color: #344054;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #176b60;
+            box-shadow: 0 0 0 3px rgba(23,107,96,0.09);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            background: #176b60;
+            color: white;
+            padding: 13px 23px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #105248;
+        }
+
+        /* Messages */
+
+        .error {
+            color: #c62828;
+            background: #fff0f0;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        .success {
+            color: #16834b;
+            background: #e9f8ef;
+            padding: 12px;
+            border-radius: 7px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        /* Patient Information */
+
+        .patient-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .patient-details p {
+            background: #f7faf9;
+            border: 1px solid #edf2f0;
+            padding: 14px;
+            border-radius: 7px;
+            color: #596773;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .patient-details strong {
+            color: #176b60;
+        }
+
+        /* Consultation Button */
+
+        .consultation-btn {
+            display: inline-block;
+            background: #176b60;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .consultation-btn:hover {
+            background: #105248;
+        }
+
+        /* Upload Section */
+
+        .upload-section {
+            border-top: 1px solid #e8efed;
+            margin-top: 28px;
+            padding-top: 25px;
+        }
+
+        .upload-section h2 {
+            color: #176b60;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .upload-section p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            background: #2476a5;
+        }
+
+        .upload-btn:hover {
+            background: #185c82;
+        }
+
+        .file-note {
+            font-size: 12px !important;
+            color: #8795a3 !important;
+            margin-top: -10px;
+        }
+
+        /* Previous Consultation History */
+
+        .consultation-history {
+            padding: 30px;
+        }
+
+        .consultation-history > h2 {
+            color: #176b60;
+            font-size: 22px;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #e5eeeb;
+        }
+
+        .history-item {
+            background: #ffffff;
+            border: 1px solid #e3ece9;
+            border-left: 4px solid #176b60;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 18px;
+
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .history-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .history-item h3 {
+            grid-column: 1 / -1;
+            color: #176b60;
+            font-size: 17px;
+            padding-bottom: 13px;
+            margin-bottom: 3px;
+            border-bottom: 1px solid #edf2f0;
+        }
+
+        .history-item p {
+            background: #f7faf9;
+            border: 1px solid #edf2f0;
+            border-radius: 7px;
+            padding: 13px;
+            margin: 0;
+
+            color: #596773;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .history-item p strong {
+            display: block;
+            color: #176b60;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        /* Date */
+
+        .history-item p:first-of-type {
+            background: #eaf6f3;
+            border-color: #dcefe9;
+        }
+
+        /* Additional Notes */
+
+        .history-item p:last-child {
+            grid-column: 1 / -1;
+        }
+
+        /* Empty History */
+
+        .no-history {
+            background: #f7faf9;
+            border: 1px dashed #cbdcd6;
+            border-radius: 9px;
+            padding: 25px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+
+            header {
+                padding: 18px;
+            }
+
+            header h2 {
+                font-size: 17px;
+            }
+
+            .back {
+                font-size: 11px;
+                padding: 9px;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 13px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .patient-details,
+            .history-item {
+                grid-template-columns: 1fr;
+            }
+
+            .history-item h3,
+            .history-item p:last-child {
+                grid-column: auto;
+            }
+
+            .consultation-history {
+                padding: 20px;
+            }
+
+            .history-item {
+                padding: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>
+        SmartCare Hospital
+
+        <a class="back" href="{{ url_for('doctor_dashboard') }}">
+            Back to Dashboard
+        </a>
+    </h2>
+</header>
+
+<div class="container">
+
+    <!-- Search Patient -->
+
+    <div class="card">
+
+        <h2>Search Patient</h2>
+
+        {% if success %}
+            <p class="success">
+                ✓ Consultation saved successfully!
+            </p>
+        {% endif %}
+
+        {% if request.args.get('uploaded') %}
+            <p class="success">
+                ✓ Medical report uploaded successfully!
+            </p>
+        {% endif %}
+
+        <p>Enter the patient's Registration ID to access their details.</p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="patient_id"
+                value="{{ registration_id }}"
+                placeholder="Enter Registration ID (Example: SC-00001)"
+                required
+            >
+
+            <button type="submit">Search Patient</button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+
+    {% if patient %}
+
+    <!-- Patient Information -->
+
+    <div class="card">
+
+        <h2>Patient Information</h2>
+
+        <div class="patient-details">
+
+            <p>
+                <strong>Registration ID:</strong>
+                SC-{{ "%05d"|format(patient.patient_id) }}
+            </p>
+
+            <p>
+                <strong>Name:</strong>
+                {{ patient.full_name }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ patient.email }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ patient.phone }}
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('doctor_consultation', patient_id=patient.patient_id) }}"
+           class="consultation-btn">
+            + Add Consultation
+        </a>
+
+        <!-- Upload Medical Report -->
+
+        <div class="upload-section">
+
+            <h2>Upload Medical Report</h2>
+
+            <p>
+                Upload this patient's medical report.
+                The patient will be able to view it from their dashboard.
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for('doctor_upload_report', patient_id=patient.patient_id) }}"
+                enctype="multipart/form-data"
+            >
+
+                <label><strong>Report Name</strong></label>
+
+                <input
+                    type="text"
+                    name="report_name"
+                    placeholder="Example: Blood Test Report"
+                    required
+                >
+
+                <label><strong>Report Type</strong></label>
+
+                <select name="report_type" required>
+                    <option value="">Select Report Type</option>
+                    <option value="Blood Test">Blood Test</option>
+                    <option value="X-Ray">X-Ray</option>
+                    <option value="MRI Scan">MRI Scan</option>
+                    <option value="CT Scan">CT Scan</option>
+                    <option value="ECG">ECG</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label><strong>Description (Optional)</strong></label>
+
+                <textarea
+                    name="description"
+                    placeholder="Enter report details..."
+                ></textarea>
+
+                <label><strong>Select Report File</strong></label>
+
+                <input
+                    type="file"
+                    name="report_file"
+                    accept=".pdf,.png,.jpg,.jpeg"
+                    required
+                >
+
+                <p class="file-note">
+                    Allowed formats: PDF, PNG, JPG, JPEG.
+                </p>
+
+                <button type="submit" class="upload-btn">
+                    Upload Medical Report
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Previous Consultation History -->
+
+    <div class="card consultation-history">
+
+        <h2>Previous Consultation History</h2>
+
+        {% if consultations %}
+
+            {% for consultation in consultations %}
+
+            <div class="history-item">
+
+                <h3>Consultation #{{ loop.index }}</h3>
+
+                <p>
+                    <strong>Date</strong>
+                    {{ consultation.consultation_date.strftime('%d-%m-%Y %I:%M %p') }}
+                </p>
+
+                <p>
+                    <strong>Doctor</strong>
+                    {{ consultation.doctor_name }}
+                </p>
+
+                <p>
+                    <strong>Diagnosis</strong>
+                    {{ consultation.diagnosis or 'Not provided' }}
+                </p>
+
+                <p>
+                    <strong>Symptoms</strong>
+                    {{ consultation.symptoms or 'Not provided' }}
+                </p>
+
+                <p>
+                    <strong>Treatment</strong>
+                    {{ consultation.treatment or 'Not provided' }}
+                </p>
+
+                <p>
+                    <strong>Prescription</strong>
+                    {{ consultation.prescription or 'Not provided' }}
+                </p>
+
+                {% if consultation.description %}
+                    <p>
+                        <strong>Additional Notes</strong>
+                        {{ consultation.description }}
+                    </p>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="no-history">
+                No previous consultation records found for this patient.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCare Hospital | Quality Healthcare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* PORTAL ACCESS SECTION */
+
+        .portal-section {
+            padding: 75px 7%;
+            background: #f3f7fa;
+        }
+
+        .portal-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .portal-heading span {
+            color: #176b60;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .portal-heading h2 {
+            color: #183b50;
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .portal-heading p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .portal-card {
+            background: white;
+            padding: 32px 25px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e4ebf0;
+            box-shadow: 0 5px 20px rgba(16, 45, 70, 0.05);
+            transition: 0.3s;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(16, 45, 70, 0.10);
+            border-color: #8bc9be;
+        }
+
+        .portal-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .patient-icon {
+            background: #e5f5f1;
+        }
+
+        .doctor-icon {
+            background: #e9f0ff;
+        }
+
+        .staff-icon {
+            background: #fff1e5;
+        }
+
+        .portal-card h3 {
+            color: #183b50;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .portal-card p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 65px;
+            margin-bottom: 22px;
+        }
+
+        .portal-button {
+            display: inline-block;
+            background: #176b60;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .portal-button:hover {
+            background: #104c44;
+        }
+
+        .doctor-button {
+            background: #244f83;
+        }
+
+        .doctor-button:hover {
+            background: #183b65;
+        }
+
+        .staff-button {
+            background: #b66a25;
+        }
+
+        .staff-button:hover {
+            background: #92531c;
+        }
+
+        @media(max-width: 850px) {
+            .portal-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 550px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-heading h2 {
+                font-size: 24px;
+            }
+
+            .portal-section {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP CONTACT BAR -->
+
+    <div class="top-bar">
+
+        <div class="top-left">
+            <span>📞 +91 98765 43210</span>
+            <span>✉️ smartcarehospital@gmail.com</span>
+        </div>
+
+        <div class="top-right">
+            <span>Emergency Care: 24/7</span>
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="main-header">
+
+        <div class="logo">
+
+            <span class="logo-icon">✚</span>
+
+            <div>
+                <h1>SmartCare</h1>
+                <p>HOSPITAL & HEALTHCARE</p>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#doctors">Our Doctors</a>
+            <a href="#departments">Departments</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-buttons">
+
+            <a href="{{ url_for('login') }}" class="login-btn">
+                Patient Login
+            </a>
+
+            <a href="#portals" class="register-btn">
+                Staff Login
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                WELCOME TO SMARTCARE HOSPITAL
+            </span>
+
+            <h2>
+                Your Health.<br>
+                Our Priority.
+            </h2>
+
+            <p>
+                Providing trusted healthcare with experienced doctors,
+                modern facilities and compassionate patient care.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('login') }}" class="primary-btn">
+                    Book an Appointment →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PORTAL ACCESS SECTION -->
+
+    <section class="portal-section" id="portals">
+
+        <div class="portal-heading">
+
+            <span>PORTAL ACCESS</span>
+
+            <h2>Access Your SmartCare Portal</h2>
+
+            <p>
+                Select the appropriate portal to access the hospital
+                management system.
+            </p>
+
+        </div>
+
+
+        <div class="portal-grid">
+
+
+            <!-- PATIENT PORTAL -->
+
+            <div class="portal-card">
+
+                <div class="portal-icon patient-icon">
+                    👤
+                </div>
+
+                <h3>Patient Portal</h3>
+
+                <p>
+                    Access your personal healthcare dashboard,
+                    book appointments and view medical reports
+                    and consultation history.
+                </p>
+
+                <a href="{{ url_for('login') }}"
+                   class="portal-button">
+                    Patient Login →
+                </a>
+
+            </div>
+
+
+            <!-- DOCTOR PORTAL -->
+
+            <div class="portal-card">
+
+                <div class="portal-icon doctor-icon">
+                    🩺
+                </div>
+
+                <h3>Doctor Portal</h3>
+
+                <p>
+                    Access patient records, manage consultations,
+                    enter diagnoses and treatment details,
+                    and upload medical reports.
+                </p>
+
+                <a href="{{ url_for('doctor_login') }}"
+                   class="portal-button doctor-button">
+                    Doctor Login →
+                </a>
+
+            </div>
+
+
+            <!-- FRONT DESK PORTAL -->
+
+            <div class="portal-card">
+
+                <div class="portal-icon staff-icon">
+                    🏥
+                </div>
+
+                <h3>Front Desk Portal</h3>
+
+                <p>
+                    Manage patient information, view appointments,
+                    monitor consultation records and
+                    update payment information.
+                </p>
+
+                <a href="{{ url_for('front_desk_login') }}"
+                   class="portal-button staff-button">
+                    Front Desk Login →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK INFORMATION -->
+
+    <section class="info-section">
+
+        <div class="info-card">
+            <div class="info-icon">🩺</div>
+            <h3>Expert Doctors</h3>
+            <p>Experienced medical professionals.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">🏥</div>
+            <h3>Modern Facilities</h3>
+            <p>Advanced healthcare facilities.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">⏰</div>
+            <h3>24/7 Support</h3>
+            <p>Healthcare assistance whenever needed.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">❤️</div>
+            <h3>Patient Care</h3>
+            <p>Your health and comfort come first.</p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-label">ABOUT OUR HOSPITAL</span>
+
+            <h2>Committed to Your Health and Well-being</h2>
+
+            <p>
+                SmartCare Hospital is designed to make healthcare
+                accessible and convenient. Patients can explore doctors,
+                book appointments, view medical reports and manage
+                their healthcare information through our digital platform.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Get Started →
+            </a>
+
+        </div>
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=85"
+                alt="Modern hospital building">
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="services-section" id="services">
+
+        <div class="section-heading">
+
+            <span class="section-label">OUR SERVICES</span>
+
+            <h2>Healthcare Made Easier</h2>
+
+            <p>Access important hospital services in one place.</p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+
+                <div class="service-icon">📅</div>
+
+                <h3>Online Appointments</h3>
+
+                <p>Request appointments with available doctors.</p>
+
+                <a href="{{ url_for('login') }}">Book Now →</a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">👨‍⚕️</div>
+
+                <h3>Find a Doctor</h3>
+
+                <p>Explore doctors and their specializations.</p>
+
+                <a href="{{ url_for('doctors') }}">View Doctors →</a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">📋</div>
+
+                <h3>Medical Reports</h3>
+
+                <p>Access your medical reports after login.</p>
+
+                <a href="{{ url_for('login') }}">View Reports →</a>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🤖</div>
+
+                <h3>AI Hospital Assistant</h3>
+
+                <p>Get help navigating hospital services.</p>
+
+                <a href="{{ url_for('login') }}">Explore →</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR DOCTORS SECTION -->
+
+    <section class="doctors-section" id="doctors">
+
+        <div class="section-heading">
+
+            <span class="section-label">MEET OUR SPECIALISTS</span>
+
+            <h2>Our Experienced Doctors</h2>
+
+            <p>Meet our dedicated healthcare professionals.</p>
+
+        </div>
+
+        <div class="doctors-grid">
+
+            {% for doctor in doctors %}
+
+            <div class="doctor-card">
+
+                <div class="doctor-placeholder">👨‍⚕️</div>
+
+                <div class="doctor-info">
+
+                    <h3>{{ doctor.doctor_name }}</h3>
+
+                    <p>{{ doctor.specialization }}</p>
+
+                    <span>{{ doctor.experience }} Years Experience</span>
+
+                    <a href="{{ url_for('login') }}">
+                        Book Appointment
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p>No doctors available currently.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- DEPARTMENTS SECTION -->
+
+    <section class="departments-section" id="departments">
+
+        <div class="section-heading">
+
+            <span class="section-label">OUR DEPARTMENTS</span>
+
+            <h2>Specialized Medical Care</h2>
+
+            <p>Explore our major medical specialties.</p>
+
+        </div>
+
+        <div class="department-grid">
+
+            {% for department in departments %}
+
+            <div class="department-card">
+
+                <span>🏥</span>
+
+                <h3>{{ department.department_name }}</h3>
+
+                <p>{{ department.description }}</p>
+
+            </div>
+
+            {% else %}
+
+            <p>No departments available currently.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact-section" id="contact">
+
+        <div>
+
+            <span class="section-label">GET IN TOUCH</span>
+
+            <h2>We're Here to Help You</h2>
+
+            <p>Have questions about our hospital services?</p>
+
+        </div>
+
+        <div class="contact-details">
+
+            <p>📞 +91 98765 43210</p>
+
+            <p>✉️ smartcarehospital@gmail.com</p>
+
+            <p>📍 Bengaluru, Karnataka, India</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2>✚ SmartCare Hospital</h2>
+
+                <p>Quality healthcare with compassion and care.</p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <a href="/">Home</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#services">Services</a>
+
+                <a href="#contact">Contact</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Portal Access</h3>
+
+                <a href="{{ url_for('login') }}">Patient Login</a>
+
+                <a href="{{ url_for('doctor_login') }}">Doctor Login</a>
+
+                <a href="{{ url_for('front_desk_login') }}">Front Desk Login</a>
+
+                <a href="{{ url_for('register') }}">Patient Registration</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 SmartCare Hospital. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

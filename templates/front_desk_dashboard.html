@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Front Desk Dashboard | SmartCare Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --primary: #176b60;
+            --dark: #10564d;
+            --background: #f4f7f8;
+            --white: #ffffff;
+            --text: #263238;
+            --muted: #718096;
+            --border: #e4ebed;
+            --green: #16865d;
+            --orange: #d97706;
+            --red: #dc3545;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: var(--dark);
+            color: white;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #8de0ca;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #c5e5df;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-heading {
+            font-size: 11px;
+            color: #a9cec6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 13px 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            background: white;
+            color: var(--dark);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            color: var(--dark);
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .staff-profile {
+            background: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            display: block;
+            background: white;
+            border-radius: 12px;
+            padding: 21px 18px;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            color: var(--dark);
+        }
+
+        .stat-line {
+            width: 35px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 5px;
+            margin-top: 13px;
+        }
+
+        .pending .stat-line {
+            background: var(--orange);
+        }
+
+        .completed .stat-line {
+            background: var(--green);
+        }
+
+        .cancelled .stat-line {
+            background: var(--red);
+        }
+
+        /* SECTIONS */
+
+        .search-section,
+        .content-section {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+            scroll-margin-top: 20px;
+        }
+
+        .content-section {
+            overflow-x: auto;
+        }
+
+        .section-title,
+        .section-header h2 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .section-description,
+        .section-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        /* PATIENT SEARCH */
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 13px 15px;
+            border: 1px solid #dce5e7;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+        }
+
+        .btn-secondary {
+            background: #edf3f3;
+            color: var(--dark);
+        }
+
+        /* APPOINTMENT ID SEARCH */
+
+        .appointment-search {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 16px;
+            background: #f7fafa;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .appointment-search input {
+            width: 260px;
+            max-width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce5e7;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .appointment-search button {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .appointment-search button:hover {
+            background: var(--dark);
+        }
+
+        #appointmentSearchMessage {
+            width: 100%;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .appointment-highlight td {
+            background: #fff3cd !important;
+        }
+
+        .appointment-highlight {
+            outline: 2px solid #e6ad32;
+            outline-offset: -2px;
+        }
+
+        /* PATIENT DETAILS */
+
+        .patient-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #f7fafa;
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 9px;
+        }
+
+        .detail-box label {
+            color: var(--muted);
+            font-size: 11px;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .detail-box p {
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* TABLES */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #f2f7f6;
+            color: var(--dark);
+            font-size: 12px;
+            text-align: left;
+            padding: 14px 12px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* BADGES */
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-pending,
+        .badge-unpaid {
+            background: #fff4df;
+            color: #a96500;
+        }
+
+        .badge-confirmed {
+            background: #e7f0ff;
+            color: #2459a6;
+        }
+
+        .badge-completed,
+        .badge-paid {
+            background: #e2f6eb;
+            color: #137448;
+        }
+
+        .badge-cancelled {
+            background: #ffe8e8;
+            color: #c52b3b;
+        }
+
+        /* PAYMENT */
+
+        .action-box {
+            min-width: 230px;
+        }
+
+        .action-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .action-form select,
+        .action-form input {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid #dce5e7;
+            border-radius: 7px;
+            font-size: 12px;
+            background: white;
+            outline: none;
+        }
+
+        .action-form .btn {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .payment-heading {
+            color: var(--dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .saved-message {
+            background: #e8f7ee;
+            color: #137448;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .completed-message {
+            background: #e2f6eb;
+            color: #137448;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .cancelled-message {
+            background: #fff0f0;
+            color: #c52b3b;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        details {
+            margin-top: 10px;
+        }
+
+        details summary {
+            display: inline-block;
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        /* REPORTS */
+
+        .view-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .view-btn:hover {
+            background: var(--dark);
+        }
+
+        /* MESSAGES */
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .error-message {
+            background: #fff0f0;
+            color: #b42332;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                width: calc(100% - 190px);
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .patient-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .sidebar {
+                width: 65px;
+                padding: 20px 8px;
+            }
+
+            .logo {
+                font-size: 14px;
+            }
+
+            .sidebar-subtitle,
+            .sidebar-heading {
+                display: none;
+            }
+
+            .nav-item {
+                font-size: 10px;
+                padding: 12px 5px;
+                text-align: center;
+            }
+
+            .main {
+                margin-left: 65px;
+                width: calc(100% - 65px);
+                padding: 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .appointment-search {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .appointment-search input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Smart<span>Care</span>
+        </div>
+
+        <div class="sidebar-subtitle">
+            Hospital Management System
+        </div>
+
+        <div class="sidebar-heading">
+            Front Desk
+        </div>
+
+        <a href="{{ url_for('front_desk_dashboard') }}"
+           class="nav-item active">
+            Dashboard
+        </a>
+
+        <a href="#patient-search" class="nav-item">
+            Search Patient
+        </a>
+
+        <a href="#appointments" class="nav-item">
+            Appointments
+        </a>
+
+        <a href="#consultations" class="nav-item">
+            Consultations
+        </a>
+
+        <a href="#reports" class="nav-item">
+            Medical Reports
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('front_desk_logout') }}"
+               class="nav-item logout">
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <div class="topbar" id="dashboard">
+
+            <div>
+                <h1>Front Desk Dashboard</h1>
+                <p>Manage patient information and hospital activities.</p>
+            </div>
+
+            <div class="staff-profile">
+                Welcome, {{ staff_name }}
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <a href="{{ url_for('front_desk_dashboard', view='all') }}"
+               class="stat-card">
+
+                <p>Total Patients</p>
+                <h2>{{ total_patients }}</h2>
+                <div class="stat-line"></div>
+
+            </a>
+
+            <a href="{{ url_for('front_desk_dashboard', view='appointments') }}"
+               class="stat-card">
+
+                <p>Total Appointments</p>
+                <h2>{{ total_appointments }}</h2>
+                <div class="stat-line"></div>
+
+            </a>
+
+            <a href="{{ url_for('front_desk_dashboard', view='cancelled') }}"
+               class="stat-card cancelled">
+
+                <p>Cancelled Patients</p>
+                <h2>{{ cancelled_appointments }}</h2>
+                <div class="stat-line"></div>
+
+            </a>
+
+            <a href="{{ url_for('front_desk_dashboard', view='pending') }}"
+               class="stat-card pending">
+
+                <p>Pending Patients</p>
+                <h2>{{ pending_appointments }}</h2>
+                <div class="stat-line"></div>
+
+            </a>
+
+            <a href="{{ url_for('front_desk_dashboard', view='completed') }}"
+               class="stat-card completed">
+
+                <p>Completed Patients</p>
+                <h2>{{ completed_appointments }}</h2>
+                <div class="stat-line"></div>
+
+            </a>
+
+        </div>
+
+
+        <!-- CLICKABLE CARD LIST -->
+
+        {% if selected_view %}
+
+        <section class="content-section">
+
+            <div class="section-header">
+
+                <h2>
+                    {% if selected_view == 'all' %}
+                        All Registered Patients
+                    {% elif selected_view == 'appointments' %}
+                        All Appointments
+                    {% elif selected_view == 'pending' %}
+                        Pending Appointments
+                    {% elif selected_view == 'completed' %}
+                        Completed Appointments
+                    {% elif selected_view == 'cancelled' %}
+                        Cancelled Appointments
+                    {% endif %}
+                </h2>
+
+                <p>
+                    {% if selected_view == 'all' %}
+                        List of registered patients.
+                    {% else %}
+                        Each unique patient and appointment date/time combination appears once.
+                    {% endif %}
+                </p>
+
+            </div>
+
+            {% if patient_list %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Registration ID</th>
+                        <th>Patient Name</th>
+                        <th>Phone Number</th>
+                        <th>Email Address</th>
+
+                        {% if selected_view != 'all' %}
+                            <th>Appointment Date</th>
+                            <th>Appointment Time</th>
+                            <th>Status</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in patient_list %}
+
+                    <tr>
+
+                        <td>{{ item.registration_id }}</td>
+
+                        <td>{{ item.full_name }}</td>
+
+                        <td>{{ item.phone }}</td>
+
+                        <td>{{ item.email }}</td>
+
+                        {% if selected_view != 'all' %}
+
+                            <td>
+                                {{ item.appointment_date.strftime('%d-%m-%Y')
+                                   if item.appointment_date else '-' }}
+                            </td>
+
+                            <td>
+                                {{ item.appointment_time|string|truncate(5, True, '')
+                                   if item.appointment_time else '-' }}
+                            </td>
+
+                            <td>
+
+                                {% if item.status == 'Pending' %}
+                                    <span class="badge badge-pending">Pending</span>
+
+                                {% elif item.status == 'Confirmed' %}
+                                    <span class="badge badge-confirmed">Confirmed</span>
+
+                                {% elif item.status == 'Completed' %}
+                                    <span class="badge badge-completed">Completed</span>
+
+                                {% elif item.status == 'Cancelled' %}
+                                    <span class="badge badge-cancelled">Cancelled</span>
+
+                                {% else %}
+                                    {{ item.status or '-' }}
+                                {% endif %}
+
+                            </td>
+
+                        {% endif %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No records found in this category.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- PATIENT SEARCH -->
+
+        <section class="search-section" id="patient-search">
+
+            <h2 class="section-title">Patient Record Search</h2>
+
+            <p class="section-description">
+                Enter the patient's registration ID to view their complete hospital records.
+            </p>
+
+            <form method="GET"
+                  action="{{ url_for('front_desk_dashboard') }}"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="registration_id"
+                    placeholder="Enter Patient ID (Example: SC-00001)"
+                    value="{{ registration_id or '' }}"
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Search Patient
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        {% if patient %}
+
+
+        <!-- PATIENT INFORMATION -->
+
+        <section class="content-section" id="patient-information">
+
+            <div class="section-header">
+                <h2>Patient Information</h2>
+                <p>Patient registration and personal details.</p>
+            </div>
+
+            <div class="patient-grid">
+
+                <div class="detail-box">
+                    <label>Patient Registration ID</label>
+                    <p>SC-{{ '%05d'|format(patient.patient_id) }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Patient Name</label>
+                    <p>{{ patient.full_name }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Email Address</label>
+                    <p>{{ patient.email }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Phone Number</label>
+                    <p>{{ patient.phone }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Registration Date</label>
+                    <p>
+                        {{ patient.created_at.strftime('%d-%m-%Y')
+                           if patient.created_at else 'Not available' }}
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPOINTMENTS -->
+
+        <section class="content-section" id="appointments">
+
+            <div class="section-header">
+                <h2>Appointment and Payment Details</h2>
+                <p>
+                    View appointment status and manage payment information.
+                </p>
+            </div>
+
+
+            <!-- APPOINTMENT ID SEARCH -->
+
+            {% if appointments %}
+
+            <div class="appointment-search">
+
+                <input
+                    type="number"
+                    id="appointmentIdSearch"
+                    placeholder="Enter Appointment ID (Example: 6)"
+                    min="1"
+                >
+
+                <button type="button" onclick="findAppointment()">
+                    Search Appointment
+                </button>
+
+                <p id="appointmentSearchMessage">
+                    Enter an appointment ID to jump directly to its details.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+            {% if appointments %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Doctor / Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Payment Status</th>
+                        <th>Payment Method</th>
+                        <th>Payment Date</th>
+                        <th>Payment Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in appointments %}
+
+                    <tr id="appointment-row-{{ appointment.appointment_id }}">
+
+                        <td>#{{ appointment.appointment_id }}</td>
+
+                        <td>{{ appointment.doctor_name }}</td>
+
+                        <td>
+                            {{ appointment.appointment_date.strftime('%d-%m-%Y')
+                               if appointment.appointment_date else '-' }}
+                        </td>
+
+                        <td>
+                            {{ appointment.appointment_time|string|truncate(5, True, '')
+                               if appointment.appointment_time else '-' }}
+                        </td>
+
+                        <td>{{ appointment.reason or '-' }}</td>
+
+                        <!-- APPOINTMENT STATUS -->
+
+                        <td>
+
+                            {% if appointment.status == 'Pending' %}
+                                <span class="badge badge-pending">Pending</span>
+
+                            {% elif appointment.status == 'Confirmed' %}
+                                <span class="badge badge-confirmed">Confirmed</span>
+
+                            {% elif appointment.status == 'Completed' %}
+                                <span class="badge badge-completed">Completed</span>
+
+                            {% elif appointment.status == 'Cancelled' %}
+                                <span class="badge badge-cancelled">Cancelled</span>
+
+                            {% else %}
+                                <span class="badge">
+                                    {{ appointment.status }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <!-- PAYMENT STATUS -->
+
+                        <td>
+
+                            {% if appointment.payment_status == 'Paid' %}
+                                <span class="badge badge-paid">Paid</span>
+                            {% else %}
+                                <span class="badge badge-unpaid">
+                                    {{ appointment.payment_status or 'Unpaid' }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ appointment.payment_method or '-' }}</td>
+
+                        <td>
+                            {{ appointment.payment_date.strftime('%d-%m-%Y')
+                               if appointment.payment_date else '-' }}
+                        </td>
+
+                        <td>
+                            {{ appointment.payment_time|string|truncate(5, True, '')
+                               if appointment.payment_time else '-' }}
+                        </td>
+
+
+                        <!-- PAYMENT ACTION -->
+
+                        <td class="action-box">
+
+                            {% if appointment.status == 'Pending' %}
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('front_desk_payment',
+                                                       appointment_id=appointment.appointment_id) }}"
+                                    class="action-form"
+                                >
+
+                                    <div class="payment-heading">
+                                        Enter Payment Details
+                                    </div>
+
+                                    <select name="payment_status" required>
+
+                                        <option value="">
+                                            Select Payment Status
+                                        </option>
+
+                                        <option value="Paid">
+                                            Paid
+                                        </option>
+
+                                        <option value="Unpaid">
+                                            Unpaid
+                                        </option>
+
+                                    </select>
+
+                                    <select name="payment_method" required>
+
+                                        <option value="">
+                                            Select Payment Method
+                                        </option>
+
+                                        <option value="Cash">Cash</option>
+                                        <option value="UPI">UPI</option>
+                                        <option value="Card">Card</option>
+
+                                    </select>
+
+                                    <input type="date"
+                                           name="payment_date"
+                                           required>
+
+                                    <input type="time"
+                                           name="payment_time"
+                                           required>
+
+                                    <button type="submit"
+                                            class="btn btn-primary">
+                                        Save Payment Details
+                                    </button>
+
+                                </form>
+
+
+                            {% elif appointment.status == 'Confirmed' %}
+
+                                <div class="saved-message">
+                                    ✓ Payment Saved Successfully
+                                </div>
+
+                                <details>
+
+                                    <summary>Edit Payment</summary>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('front_desk_payment',
+                                                           appointment_id=appointment.appointment_id) }}"
+                                        class="action-form"
+                                    >
+
+                                        <select name="payment_status" required>
+
+                                            <option value="Paid"
+                                                {% if appointment.payment_status == 'Paid' %}selected{% endif %}>
+                                                Paid
+                                            </option>
+
+                                            <option value="Unpaid"
+                                                {% if appointment.payment_status == 'Unpaid' %}selected{% endif %}>
+                                                Unpaid
+                                            </option>
+
+                                        </select>
+
+                                        <select name="payment_method" required>
+
+                                            <option value="Cash"
+                                                {% if appointment.payment_method == 'Cash' %}selected{% endif %}>
+                                                Cash
+                                            </option>
+
+                                            <option value="UPI"
+                                                {% if appointment.payment_method == 'UPI' %}selected{% endif %}>
+                                                UPI
+                                            </option>
+
+                                            <option value="Card"
+                                                {% if appointment.payment_method == 'Card' %}selected{% endif %}>
+                                                Card
+                                            </option>
+
+                                        </select>
+
+                                        <input type="date"
+                                               name="payment_date"
+                                               value="{{ appointment.payment_date.strftime('%Y-%m-%d') if appointment.payment_date else '' }}"
+                                               required>
+
+                                        <input type="time"
+                                               name="payment_time"
+                                               value="{{ appointment.payment_time|string|truncate(5, True, '') if appointment.payment_time else '' }}"
+                                               required>
+
+                                        <button type="submit"
+                                                class="btn btn-primary">
+                                            Update Payment
+                                        </button>
+
+                                    </form>
+
+                                </details>
+
+
+                            {% elif appointment.status == 'Completed' %}
+
+                                <div class="completed-message">
+                                    ✓ Appointment Completed
+                                </div>
+
+
+                            {% elif appointment.status == 'Cancelled' %}
+
+                                <div class="cancelled-message">
+                                    Appointment Cancelled
+                                </div>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No appointments found for this patient.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CONSULTATION HISTORY -->
+
+        <section class="content-section" id="consultations">
+
+            <div class="section-header">
+                <h2>Doctor Consultation History</h2>
+                <p>
+                    View consultation details entered by the doctor.
+                </p>
+            </div>
+
+            {% if consultations %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Diagnosis</th>
+                        <th>Symptoms</th>
+                        <th>Treatment</th>
+                        <th>Prescription</th>
+                        <th>Description</th>
+                        <th>Consultation Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for consultation in consultations %}
+
+                    <tr>
+
+                        <td>{{ consultation.doctor_name }}</td>
+                        <td>{{ consultation.specialization }}</td>
+                        <td>{{ consultation.diagnosis or '-' }}</td>
+                        <td>{{ consultation.symptoms or '-' }}</td>
+                        <td>{{ consultation.treatment or '-' }}</td>
+                        <td>{{ consultation.prescription or '-' }}</td>
+                        <td>{{ consultation.description or '-' }}</td>
+
+                        <td>
+                            {{ consultation.consultation_date.strftime('%d-%m-%Y')
+                               if consultation.consultation_date else '-' }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No consultation records available.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MEDICAL REPORTS -->
+
+        <section class="content-section" id="reports">
+
+            <div class="section-header">
+                <h2>Medical Reports</h2>
+                <p>
+                    View medical reports uploaded for this patient.
+                </p>
+            </div>
+
+            {% if reports %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Report Name</th>
+                        <th>Report Type</th>
+                        <th>Report Date</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for report in reports %}
+
+                    <tr>
+
+                        <td>{{ report.report_name }}</td>
+
+                        <td>{{ report.report_type or '-' }}</td>
+
+                        <td>
+                            {{ report.report_date.strftime('%d-%m-%Y')
+                               if report.report_date else '-' }}
+                        </td>
+
+                        <td>{{ report.description or '-' }}</td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('view_medical_report',
+                                                 report_id=report.report_id) }}"
+                                class="view-btn"
+                                target="_blank"
+                            >
+                                View Report
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    No medical reports available.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+
+<!-- APPOINTMENT ID SEARCH JAVASCRIPT -->
+
+<script>
+
+function findAppointment() {
+
+    const input = document.getElementById("appointmentIdSearch");
+    const message = document.getElementById("appointmentSearchMessage");
+
+    const appointmentId = input.value.trim();
+
+    // Check whether an ID was entered
+
+    if (!appointmentId) {
+        message.textContent = "Please enter an Appointment ID.";
+        message.style.color = "#dc3545";
+        input.focus();
+        return;
+    }
+
+    // Find the matching appointment row
+
+    const row = document.getElementById(
+        "appointment-row-" + appointmentId
+    );
+
+    // Remove previous highlights
+
+    document.querySelectorAll(".appointment-highlight").forEach(function(element) {
+        element.classList.remove("appointment-highlight");
+    });
+
+    if (row) {
+
+        // Open the Edit Payment section if it is inside the matching row
+
+        const paymentDetails = row.querySelector("details");
+
+        if (paymentDetails) {
+            paymentDetails.open = true;
+        }
+
+        // Scroll directly to the matching appointment
+
+        row.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        // Highlight the appointment
+
+        row.classList.add("appointment-highlight");
+
+        message.textContent =
+            "Appointment ID #" + appointmentId + " found successfully.";
+
+        message.style.color = "#16865d";
+
+    } else {
+
+        message.textContent =
+            "Appointment ID #" + appointmentId + " was not found for this patient.";
+
+        message.style.color = "#dc3545";
+
+    }
+}
+
+
+// Allow searching by pressing Enter
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const input = document.getElementById("appointmentIdSearch");
+
+    if (input) {
+
+        input.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+                findAppointment();
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

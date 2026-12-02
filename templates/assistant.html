@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant | SmartCare Hospital</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7f8;
+            min-height: 100vh;
+            color: #263b40;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #176b60;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #b8eee1;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 18px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .header a:hover {
+            background: white;
+            color: #176b60;
+        }
+
+        /* PAGE */
+
+        .page-container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #176b60;
+            font-size: 29px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #78888d;
+            font-size: 14px;
+        }
+
+        /* TWO COLUMN LAYOUT */
+
+        .assistant-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* LEFT INSTRUCTIONS */
+
+        .instructions-card {
+            background: white;
+            border-radius: 15px;
+            padding: 27px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.05);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .heading-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            background: #e7f4f1;
+            color: #176b60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .section-heading h2 {
+            color: #176b60;
+            font-size: 19px;
+        }
+
+        .instructions-description {
+            color: #78888d;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        /* STEPS */
+
+        .step {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 29px;
+            height: 29px;
+            flex-shrink: 0;
+            background: #e7f4f1;
+            color: #176b60;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .step-content h4 {
+            font-size: 14px;
+            color: #30494e;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 12px;
+            color: #849196;
+            line-height: 1.6;
+        }
+
+        /* COMMANDS */
+
+        .commands-title {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #edf1f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .commands-title h3 {
+            font-size: 15px;
+            color: #30494e;
+        }
+
+        .commands-title span {
+            color: #176b60;
+            font-size: 12px;
+        }
+
+        .command-list {
+            margin-top: 15px;
+        }
+
+        .command-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 13px;
+            margin-bottom: 9px;
+            background: #f5f9f8;
+            border: 1px solid #edf3f1;
+            border-radius: 8px;
+        }
+
+        .command-item p {
+            font-size: 13px;
+            color: #176b60;
+            font-weight: 600;
+        }
+
+        .command-item span {
+            font-size: 11px;
+            color: #849196;
+            text-align: right;
+        }
+
+        .more-commands {
+            display: none;
+        }
+
+        .more-commands.show {
+            display: block;
+        }
+
+        .view-commands {
+            width: 100%;
+            border: 1px solid #cce4dd;
+            background: white;
+            color: #176b60;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 7px;
+            transition: 0.3s;
+        }
+
+        .view-commands:hover {
+            background: #e7f4f1;
+        }
+
+        /* NOTE */
+
+        .assistant-note {
+            margin-top: 20px;
+            background: #fff8e7;
+            border: 1px solid #f3dfaa;
+            padding: 13px;
+            border-radius: 8px;
+            color: #85651c;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* RIGHT CHAT */
+
+        .chat-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 650px;
+        }
+
+        .chat-header {
+            background: #e7f4f1;
+            padding: 22px 25px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #dcebe7;
+        }
+
+        .bot-icon {
+            width: 48px;
+            height: 48px;
+            background: #176b60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-header h2 {
+            color: #176b60;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            font-size: 12px;
+            color: #718087;
+        }
+
+        .online {
+            color: #16845f;
+            font-weight: 600;
+        }
+
+        /* CHAT BODY */
+
+        .chat-body {
+            flex: 1;
+            min-height: 400px;
+            max-height: 490px;
+            overflow-y: auto;
+            padding: 25px;
+            background: #ffffff;
+        }
+
+        .bot-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+        }
+
+        .small-bot-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            background: #e7f4f1;
+            color: #176b60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-content {
+            background: #f0f6f5;
+            padding: 15px 18px;
+            border-radius: 4px 13px 13px 13px;
+            max-width: 90%;
+            line-height: 1.7;
+            font-size: 13px;
+            color: #52646a;
+        }
+
+        .message-content p {
+            margin-bottom: 5px;
+        }
+
+        #response {
+            margin-top: 20px;
+            line-height: 1.7;
+            font-size: 13px;
+            color: #344b50;
+            overflow-wrap: anywhere;
+        }
+
+        /* INPUT */
+
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid #edf1f1;
+            background: #fbfdfd;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        #userInput {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #d5e2df;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        #userInput:focus {
+            border-color: #176b60;
+            box-shadow: 0 0 0 3px rgba(23,107,96,0.08);
+        }
+
+        .send-btn,
+        .voice-btn {
+            border: none;
+            padding: 13px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .send-btn {
+            background: #176b60;
+            color: white;
+        }
+
+        .send-btn:hover {
+            background: #10554c;
+        }
+
+        .voice-btn {
+            background: #e7f4f1;
+            color: #176b60;
+            border: 1px solid #cce4dd;
+        }
+
+        .voice-btn:hover {
+            background: #d5ebe5;
+        }
+
+        .input-hint {
+            font-size: 11px;
+            color: #89969a;
+            margin-top: 12px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #879397;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .assistant-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-card {
+                min-height: 550px;
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .header {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .header a {
+                font-size: 11px;
+                padding: 9px 10px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .instructions-card {
+                padding: 20px;
+            }
+
+            .chat-header,
+            .chat-input-area {
+                padding: 16px;
+            }
+
+            .chat-body {
+                padding: 18px;
+            }
+
+            .input-wrapper {
+                flex-wrap: wrap;
+            }
+
+            #userInput {
+                flex-basis: 100%;
+            }
+
+            .send-btn,
+            .voice-btn {
+                flex: 1;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+            SmartCare <span>Hospital</span>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN PAGE -->
+
+    <main class="page-container">
+
+        <div class="page-heading">
+
+            <h1>AI Hospital Assistant</h1>
+
+            <p>
+                Navigate SmartCare Hospital services easily using
+                voice or text commands.
+            </p>
+
+        </div>
+
+
+        <!-- TWO COLUMN LAYOUT -->
+
+        <div class="assistant-layout">
+
+
+            <!-- LEFT SIDE: INSTRUCTIONS -->
+
+            <section class="instructions-card">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">📘</div>
+
+                    <h2>How to Use AI Assistant</h2>
+
+                </div>
+
+                <p class="instructions-description">
+                    Your AI Assistant helps you navigate the SmartCare
+                    Hospital application. Simply speak or type a command,
+                    and it will take you to the relevant page.
+                </p>
+
+
+                <!-- STEPS -->
+
+                <div class="step">
+
+                    <div class="step-number">1</div>
+
+                    <div class="step-content">
+
+                        <h4>Choose your input method</h4>
+
+                        <p>
+                            Click the microphone to speak or use the
+                            text box to type your command.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">2</div>
+
+                    <div class="step-content">
+
+                        <h4>Give a command</h4>
+
+                        <p>
+                            Say or type a supported command such as
+                            "Book appointment".
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">3</div>
+
+                    <div class="step-content">
+
+                        <h4>Automatic navigation</h4>
+
+                        <p>
+                            The assistant identifies your command and
+                            redirects you to the corresponding page.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <div class="step-number">4</div>
+
+                    <div class="step-content">
+
+                        <h4>Unsupported commands</h4>
+
+                        <p>
+                            If your command is not recognized, the
+                            assistant will inform you.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AVAILABLE COMMANDS -->
+
+                <div class="commands-title">
+
+                    <h3>Available Commands</h3>
+
+                    <span>Try these commands</span>
+
+                </div>
+
+
+                <div class="command-list">
+
+                    <div class="command-item">
+                        <p>Book appointment</p>
+                        <span>Appointment page</span>
+                    </div>
+
+                    <div class="command-item">
+                        <p>View doctors</p>
+                        <span>Doctors page</span>
+                    </div>
+
+                    <div class="command-item">
+                        <p>View my profile</p>
+                        <span>Profile page</span>
+                    </div>
+
+                    <div class="command-item">
+                        <p>View medical reports</p>
+                        <span>Reports page</span>
+                    </div>
+
+
+                    <!-- EXTRA COMMANDS -->
+
+                    <div class="more-commands" id="moreCommands">
+
+                        <div class="command-item">
+                            <p>Appointment history</p>
+                            <span>Appointment history page</span>
+                        </div>
+
+                        <div class="command-item">
+                            <p>Consultation history</p>
+                            <span>Consultation history page</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="view-commands"
+                    id="viewCommandsBtn"
+                    onclick="toggleCommands()">
+
+                    View All Commands ↓
+
+                </button>
+
+
+                <div class="assistant-note">
+
+                    <strong>Important Note:</strong>
+
+                    This assistant is designed for website navigation.
+                    It does not provide medical diagnosis, treatment
+                    or emergency medical advice.
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RIGHT SIDE: AI CHAT -->
+
+            <section class="chat-card">
+
+                <div class="chat-header">
+
+                    <div class="bot-icon">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <h2>SmartCare AI Assistant</h2>
+
+                        <p>
+                            <span class="online">● Online</span>
+                            &nbsp; Ready to assist you
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAT BODY -->
+
+                <div class="chat-body" id="chatBody">
+
+                    <div class="bot-message">
+
+                        <div class="small-bot-icon">
+                            🤖
+                        </div>
+
+                        <div class="message-content">
+
+                            <p>
+                                <strong>
+                                    Hello! Welcome to SmartCare Hospital.
+                                </strong>
+                            </p>
+
+                            <p>
+                                I can help you navigate the hospital
+                                application. Try saying
+                                "Book appointment" or
+                                "View my profile".
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="response">
+                        Your assistant response will appear here.
+                    </div>
+
+                </div>
+
+
+                <!-- INPUT AREA -->
+
+                <div class="chat-input-area">
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="userInput"
+                            placeholder="Type your command here..."
+                            autocomplete="off"
+                            onkeydown="if(event.key === 'Enter') sendMessage()"
+                        >
+
+                        <button
+                            type="button"
+                            class="send-btn"
+                            onclick="sendMessage()">
+
+                            Send ➤
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="voice-btn"
+                            onclick="startVoice()">
+
+                            🎤 Speak
+
+                        </button>
+
+                    </div>
+
+                    <p class="input-hint">
+                        Type your command or click Speak to use voice navigation.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 SmartCare Hospital. All Rights Reserved.
+
+    </footer>
+
+
+    <!-- EXPAND COMMANDS -->
+
+    <script>
+
+        function toggleCommands() {
+
+            const commands = document.getElementById("moreCommands");
+            const button = document.getElementById("viewCommandsBtn");
+
+            commands.classList.toggle("show");
+
+            if (commands.classList.contains("show")) {
+
+                button.innerHTML = "Show Less ↑";
+
+            } else {
+
+                button.innerHTML = "View All Commands ↓";
+
+            }
+
+        }
+
+    </script>
+
+
+    <!-- EXISTING ASSISTANT JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+
+</body>
+
+</html>

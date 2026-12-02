@@ -1,0 +1,44 @@
+[
+    {
+        "title": "Diabetes",
+        "content": "Diabetes is a chronic disease that occurs when the pancreas does not produce enough insulin or when the body cannot effectively use the insulin it produces. Common symptoms include increased thirst, frequent urination, tiredness, and unexplained weight loss. Healthy eating, physical activity, regular monitoring, and appropriate medical care help manage diabetes. Only a qualified healthcare professional can diagnose diabetes and recommend treatment.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    },
+    {
+        "title": "Hypertension",
+        "content": "Hypertension, also called high blood pressure, is a condition in which the pressure in blood vessels is persistently too high. It often has no noticeable symptoms. Uncontrolled hypertension increases the risk of heart disease and stroke. Regular blood pressure checks, a healthy diet, physical activity, and medical guidance are important.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    },
+    {
+        "title": "Dengue",
+        "content": "Dengue is a viral infection transmitted to humans through the bites of infected mosquitoes. Symptoms may include high fever, headache, body aches, nausea, and rash. Severe dengue can cause serious complications. Warning signs such as severe abdominal pain, persistent vomiting, bleeding, or difficulty breathing require urgent medical attention. Preventing mosquito bites and controlling mosquito breeding sites help reduce risk.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    },
+    {
+        "title": "Malaria",
+        "content": "Malaria is a life-threatening disease caused by parasites transmitted through the bites of infected female Anopheles mosquitoes. Common symptoms include fever, chills, and headache. Malaria can become severe and requires prompt medical assessment. Prevention includes mosquito nets, insect repellents, and appropriate mosquito control measures.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+    },
+    {
+        "title": "Healthy Diet",
+        "content": "A healthy diet helps protect against malnutrition and several noncommunicable diseases. It should include a variety of fruits, vegetables, legumes, whole grains, and other nutritious foods. Limiting excess salt, free sugars, and unhealthy fats supports better health. Individual dietary needs can vary, so people with medical conditions should seek advice from a qualified healthcare professional.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    },
+    {
+        "title": "Physical Activity",
+        "content": "Regular physical activity provides health benefits for the heart, body, and mind. It can help prevent and manage conditions such as heart disease, diabetes, and some cancers. The appropriate amount and type of activity depend on age, health, and physical ability. People with health concerns should consult a healthcare professional before starting a new exercise programme.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+    },
+    {
+        "title": "Asthma",
+        "content": "Asthma is a chronic lung condition that causes inflammation and narrowing of the airways. Symptoms can include coughing, wheezing, chest tightness, and difficulty breathing. Symptoms may vary over time. Asthma can usually be controlled with appropriate medical care and prescribed treatment. Severe breathing difficulty requires emergency medical attention.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+    }
+]

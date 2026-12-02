@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | SmartCare Hospital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f4f8f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .appointment-container {
+            max-width: 550px;
+            margin: 55px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .back-button {
+            display: inline-block;
+            text-decoration: none;
+            color: #176b60;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #176b60;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #788b98;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #dce4e8;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #176b60;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #105248;
+        }
+
+        .success-message {
+            background: #e5f7ed;
+            color: #16834e;
+            border: 1px solid #bce8cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            .appointment-container {
+                margin: 25px 15px;
+                padding: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="appointment-container">
+
+        <!-- Back Button -->
+
+        <a href="{{ url_for('dashboard') }}" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+        <h2>Book an Appointment</h2>
+
+        <p class="subtitle">
+            Schedule your consultation with our medical specialists.
+        </p>
+
+        <!-- Success Message -->
+
+        {% if success %}
+        <div class="success-message">
+            ✓ Appointment booked successfully!
+            Your appointment is now marked as Pending.
+        </div>
+        {% endif %}
+
+        <!-- Appointment Form -->
+
+        <form method="POST" action="{{ url_for('appointment') }}">
+
+            <label>Select Doctor</label>
+
+            <select name="doctor_name" required>
+                <option value="">Choose a Doctor</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Neurologist">Neurologist</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="General Physician">General Physician</option>
+            </select>
+
+            <label>Appointment Date</label>
+
+            <input
+                type="date"
+                name="appointment_date"
+                required
+            >
+
+            <label>Appointment Time</label>
+
+            <input
+                type="time"
+                name="appointment_time"
+                required
+            >
+
+            <label>Reason for Consultation</label>
+
+            <input
+                type="text"
+                name="reason"
+                placeholder="Enter your reason"
+                required
+            >
+
+            <button type="submit">
+                Book Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

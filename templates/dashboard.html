@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard | SmartCare Hospital</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f3f6fa;
+            color: #263b50;
+        }
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #102d46, #173e59);
+            color: white;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 55px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #35b6a3;
+        }
+
+        .sidebar-label {
+            color: #9eb3c4;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e5edf3;
+            text-decoration: none;
+            padding: 15px 13px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #176b60;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar-icon {
+            font-size: 18px;
+        }
+
+        .logout {
+            margin-top: auto;
+            background: rgba(220, 53, 69, 0.15);
+            color: #ffb9c0 !important;
+        }
+
+        .logout:hover {
+            background: #dc3545 !important;
+            color: white !important;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 38px 45px;
+            width: calc(100% - 250px);
+            max-width: 1600px;
+        }
+
+        /* TOP SECTION */
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .welcome-section h1 {
+            font-size: 29px;
+            color: #183b56;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .welcome-section p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .profile-badge {
+            background: white;
+            border: 1px solid #e5ebf0;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-badge span {
+            font-size: 22px;
+        }
+
+        .profile-badge p {
+            font-size: 13px;
+            font-weight: 600;
+            color: #183b56;
+        }
+
+        /* REGISTRATION CARD */
+
+        .registration-card {
+            background: white;
+            border: 1px solid #e5ebf0;
+            border-radius: 13px;
+            padding: 23px 27px;
+            margin-bottom: 27px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(20, 45, 70, 0.03);
+        }
+
+        .registration-card h3 {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 500;
+            margin-bottom: 9px;
+        }
+
+        .registration-card p {
+            font-size: 25px;
+            font-weight: 700;
+            color: #176b60;
+            letter-spacing: 1px;
+        }
+
+        .registration-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #e7f5f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        /* AI BANNER */
+
+        .ai-banner {
+            background: linear-gradient(115deg, #176b60, #239b89);
+            color: white;
+            padding: 32px;
+            border-radius: 15px;
+            margin-bottom: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 7px 20px rgba(23, 107, 96, 0.12);
+        }
+
+        .ai-content h2 {
+            font-size: 23px;
+            margin-bottom: 11px;
+        }
+
+        .ai-content p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #e4f5f1;
+            max-width: 550px;
+        }
+
+        .ai-banner a {
+            display: inline-block;
+            background: white;
+            color: #176b60;
+            padding: 13px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .ai-banner a:hover {
+            background: #e5f5f1;
+            transform: translateY(-2px);
+        }
+
+        /* SERVICES */
+
+        .services-header {
+            margin-bottom: 22px;
+        }
+
+        .services-header h2 {
+            font-size: 21px;
+            color: #183b56;
+            margin-bottom: 7px;
+        }
+
+        .services-header p {
+            font-size: 13px;
+            color: #8492a0;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #e5ebf0;
+            text-decoration: none;
+            color: #263b50;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 185px;
+            position: relative;
+            box-shadow: 0 3px 12px rgba(20, 45, 70, 0.025);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #8bc9be;
+            box-shadow: 0 9px 24px rgba(20, 70, 80, 0.09);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .icon-profile {
+            background: #e9f0ff;
+        }
+
+        .icon-appointment {
+            background: #e5f5f1;
+        }
+
+        .icon-reports {
+            background: #fff3e5;
+        }
+
+        .icon-history {
+            background: #f0eaff;
+        }
+
+        .icon-consultation {
+            background: #e6f2fa;
+        }
+
+        .service-card h3 {
+            font-size: 16px;
+            color: #183b56;
+            margin-bottom: 9px;
+        }
+
+        .service-card p {
+            color: #8492a0;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+        }
+
+        .card-link {
+            color: #176b60;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: auto;
+        }
+
+        .card-link span {
+            margin-left: 5px;
+            transition: 0.2s;
+        }
+
+        .service-card:hover .card-link span {
+            margin-left: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #9aa7b3;
+            font-size: 12px;
+            padding: 40px 10px 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1000px) {
+
+            .main-content {
+                padding: 30px;
+            }
+
+            .ai-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+        @media(max-width: 768px) {
+
+            .sidebar {
+                width: 200px;
+                padding: 25px 14px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px 20px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-section {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .sidebar {
+                width: 65px;
+                padding: 20px 7px;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 10px;
+                padding: 0;
+                margin-bottom: 45px;
+                overflow-wrap: anywhere;
+                text-align: center;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 13px 5px;
+                font-size: 0;
+                width: 100%;
+            }
+
+            .sidebar-icon {
+                font-size: 20px;
+            }
+
+            .main-content {
+                margin-left: 65px;
+                width: calc(100% - 65px);
+                padding: 20px 13px;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+
+            .profile-badge {
+                display: none;
+            }
+
+            .registration-card {
+                padding: 18px;
+            }
+
+            .registration-card p {
+                font-size: 21px;
+            }
+
+            .ai-banner {
+                padding: 23px;
+            }
+
+            .ai-content h2 {
+                font-size: 20px;
+            }
+
+            .service-card {
+                padding: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Smart<span>Care</span>
+        </div>
+
+        <div class="sidebar-label">
+            Patient Menu
+        </div>
+
+        <a href="{{ url_for('chatbot') }}">
+            <span class="sidebar-icon">🤖</span>
+            AI Chatbot
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            <span class="sidebar-icon">↪</span>
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="top-section">
+
+            <div class="welcome-section">
+
+                <h1>
+                    Welcome, {{ patient_name }}
+                </h1>
+
+                <p>
+                    Your healthcare journey, managed in one place.
+                </p>
+
+            </div>
+
+            <div class="profile-badge">
+
+                <span>👤</span>
+
+                <p>Patient Portal</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION ID -->
+
+        <div class="registration-card">
+
+            <div>
+
+                <h3>Your Patient Registration ID</h3>
+
+                <p>
+                    SC-{{ "%05d"|format(patient_id|int) }}
+                </p>
+
+            </div>
+
+            <div class="registration-icon">
+                🪪
+            </div>
+
+        </div>
+
+
+        <!-- AI ASSISTANT BANNER -->
+
+        <section class="ai-banner">
+
+            <div class="ai-content">
+
+                <h2>
+                    SmartCare AI Assistant
+                </h2>
+
+                <p>
+                    Have healthcare-related questions?
+                    Get assistance through our AI-powered assistant
+                    whenever you need support.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('assistant') }}">
+                Start AI Assistant →
+            </a>
+
+        </section>
+
+
+        <!-- HEALTHCARE SERVICES -->
+
+        <section class="services-section">
+
+            <div class="services-header">
+
+                <h2>
+                    Manage Your Healthcare
+                </h2>
+
+                <p>
+                    Access your healthcare services and information.
+                </p>
+
+            </div>
+
+
+            <div class="service-grid">
+
+
+                <!-- MY PROFILE -->
+
+                <a href="{{ url_for('profile') }}"
+                   class="service-card">
+
+                    <div class="service-icon icon-profile">
+                        👤
+                    </div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        View your personal details and manage
+                        your account information.
+                    </p>
+
+                    <div class="card-link">
+                        View Profile <span>→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- BOOK APPOINTMENT -->
+
+                <a href="{{ url_for('appointment') }}"
+                   class="service-card">
+
+                    <div class="service-icon icon-appointment">
+                        📅
+                    </div>
+
+                    <h3>Book Appointment</h3>
+
+                    <p>
+                        Schedule a consultation with our
+                        available medical specialists.
+                    </p>
+
+                    <div class="card-link">
+                        Book Now <span>→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- MEDICAL REPORTS -->
+
+                <a href="{{ url_for('medical_reports') }}"
+                   class="service-card">
+
+                    <div class="service-icon icon-reports">
+                        📄
+                    </div>
+
+                    <h3>Medical Reports</h3>
+
+                    <p>
+                        Access and view your uploaded
+                        medical reports and documents.
+                    </p>
+
+                    <div class="card-link">
+                        View Reports <span>→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- APPOINTMENT HISTORY -->
+
+                <a href="{{ url_for('appointment_history') }}"
+                   class="service-card">
+
+                    <div class="service-icon icon-history">
+                        📋
+                    </div>
+
+                    <h3>Appointment History</h3>
+
+                    <p>
+                        Review your appointment records,
+                        payment details and appointment status.
+                    </p>
+
+                    <div class="card-link">
+                        View History <span>→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- CONSULTATION HISTORY -->
+
+                <a href="{{ url_for('consultation_history') }}"
+                   class="service-card">
+
+                    <div class="service-icon icon-consultation">
+                        🩺
+                    </div>
+
+                    <h3>Consultation History</h3>
+
+                    <p>
+                        View diagnoses, symptoms, treatments
+                        and prescriptions entered by your doctor.
+                    </p>
+
+                    <div class="card-link">
+                        View Consultations <span>→</span>
+                    </div>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 SmartCare Hospital. All Rights Reserved.
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Registration | SmartCare Hospital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #e5f7ed;
+            color: #16834b;
+            border: 1px solid #bce8ce;
+        }
+
+        .error-message {
+            background: #ffe8e8;
+            color: #c62828;
+            border: 1px solid #ffcaca;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #176b60;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h2>Patient Registration</h2>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        {% if success %}
+
+            <div class="message success-message">
+                ✓ {{ success }}
+
+                <br><br>
+
+                <a href="{{ url_for('login') }}">
+                    Login Now
+                </a>
+            </div>
+
+        {% endif %}
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+            <div class="message error-message">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="full_name"
+                placeholder="Enter your name"
+                value="{{ entered_name or '' }}"
+                required
+            >
+
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                value="{{ entered_email or '' }}"
+                required
+            >
+
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter your phone number"
+                value="{{ entered_phone or '' }}"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create password"
+                required
+            >
+
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+
+        <!-- LOGIN LINK -->
+
+        <div class="login-link">
+
+            Already registered?
+
+            <a href="{{ url_for('login') }}">
+                Login here
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

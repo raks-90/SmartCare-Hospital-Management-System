@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Consultation | SmartCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f9;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: #176b60;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #176b60;
+            margin-bottom: 20px;
+        }
+
+        .patient-info {
+            line-height: 2.2;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #176b60;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 22px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #105248;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            float: right;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #fff4e5;
+            color: #875400;
+            padding: 15px;
+            border-radius: 7px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .appointment-info {
+            background: #eef8f6;
+            padding: 15px;
+            border-radius: 7px;
+            margin-top: 12px;
+            color: #176b60;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 style="color:white; margin:0;">
+            SmartCare Hospital
+
+            <a class="back"
+               href="{{ url_for('doctor_dashboard') }}">
+                Back to Dashboard
+            </a>
+        </h2>
+    </header>
+
+    <div class="container">
+
+        <!-- Patient Information -->
+
+        <div class="card">
+
+            <h2>Patient Information</h2>
+
+            <div class="patient-info">
+
+                <p>
+                    <strong>Registration ID:</strong>
+                    SC-{{ "%05d"|format(patient.patient_id) }}
+                </p>
+
+                <p>
+                    <strong>Name:</strong>
+                    {{ patient.full_name }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ patient.email }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ patient.phone }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Consultation Form -->
+
+        <div class="card">
+
+            <h2>Doctor Consultation Form</h2>
+
+            <p>Select the correct appointment before entering consultation details.</p>
+
+            {% if appointments %}
+
+            <form method="POST">
+
+                <label>Select Appointment ID</label>
+
+                <select name="appointment_id" required>
+
+                    <option value="">-- Select Appointment --</option>
+
+                    {% for appointment in appointments %}
+
+                    <option value="{{ appointment.appointment_id }}">
+                        Appointment #{{ appointment.appointment_id }}
+                        | {{ appointment.appointment_date }}
+                        | {{ appointment.appointment_time }}
+                        | {{ appointment.status }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <p class="note">
+                    The selected appointment must belong to this patient
+                    and match your doctor specialization.
+                </p>
+
+
+                <label>Diagnosis</label>
+
+                <textarea
+                    name="diagnosis"
+                    placeholder="Enter diagnosis"
+                    required></textarea>
+
+
+                <label>Symptoms</label>
+
+                <textarea
+                    name="symptoms"
+                    placeholder="Describe patient's symptoms"
+                    required></textarea>
+
+
+                <label>Treatment</label>
+
+                <textarea
+                    name="treatment"
+                    placeholder="Enter recommended treatment"
+                    required></textarea>
+
+
+                <label>Prescription</label>
+
+                <textarea
+                    name="prescription"
+                    placeholder="Enter prescribed medicines and instructions"
+                    required></textarea>
+
+
+                <label>Additional Description</label>
+
+                <textarea
+                    name="description"
+                    placeholder="Enter additional consultation notes"></textarea>
+
+
+                <button type="submit">
+                    Save Consultation
+                </button>
+
+                <p class="note">
+                    Only the selected appointment will be marked Completed
+                    after the consultation is successfully saved.
+                </p>
+
+            </form>
+
+            {% else %}
+
+            <div class="warning">
+                <strong>No active appointments found.</strong>
+                <br>
+                This patient does not have any Pending or Confirmed
+                appointments assigned to your specialization.
+                You cannot save a consultation without a valid appointment.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
