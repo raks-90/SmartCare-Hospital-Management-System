@@ -1,4 +1,8 @@
+## Application Screenshots
 
+### Login Page
+
+![SmartCare Login Page](screenshots/index.png)
 SmartCare is a web-based hospital management system developed using
 Flask and MySQL. It provides separate workflows for patients, doctors,
 and front-desk staff, bringing important hospital activities together in
